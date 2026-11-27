@@ -25,9 +25,9 @@
   <a href="./" class="name"><span class="mark">&#9650;</span> William Eklund</a>
   <nav>
     <a href="#wheyjakt">wheyjakt</a> /
+    <a href="#engine">engine</a> /
     <a href="#backend">backend</a> /
     <a href="#netcode">netcode</a> /
-    <a href="#engine">engine</a> /
     <a href="#games">games</a> /
     <a href="#contact">contact</a>
   </nav>
@@ -37,10 +37,13 @@
   <div class="who">
     <img src="assets/media/william.jpg" width="120" height="120" alt="William Eklund">
     <p>
-      <strong>William Eklund</strong> — C# / .NET developer in Sweden.
-      I build production web platforms, distributed backends, zero-GC netcode and a ~210k LOC 3D engine.
+      I'm <strong>William Eklund</strong>, a systems and game developer in Sweden working in C# and .NET:
+      backend, cloud, networking, performance and game engines.
     </p>
   </div>
+  <p>
+    My largest project is <strong>Krut</strong>, a 3D game engine I build solo (powering a single-player FPS and an online racing game with a dedicated server and backend). In production on the web, I also build and run <strong><a href="#wheyjakt">Wheyjakt.se</a></strong>, a Swedish price-comparison platform on .NET 10, ASP.NET Core, EF Core and PostgreSQL.
+  </p>
   <p class="facts">
     C# 14 / .NET 10 &middot; ASP.NET Core, Blazor &amp; EF Core 10 &middot; PostgreSQL 17 &amp; Docker &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &amp; SIMD &middot; ~360k+ LOC solo &middot; 4,150+ xUnit tests
   </p>
@@ -70,6 +73,23 @@
   </ul>
 </section>
 
+<!-- ================= ENGINE ================= -->
+<section class="project" id="engine">
+  <h2>Krut.Engine v3.2</h2>
+  <p class="meta">solo ~210k LOC 3D engine in C# &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &amp; SIMD &middot; 3,050+ xUnit tests</p>
+
+  <figure>
+    <img src="assets/media/krut-showcase.jpg" width="1600" height="900" loading="lazy" alt="Courtyard rendered in Krut.Engine">
+    <figcaption>Krut.Engine: Forward+ PBR, POM, reflection probes, SSAO, SSR and HDRI sky (144 fps @ 1440p on RTX 3060).</figcaption>
+  </figure>
+
+  <ul>
+    <li><b>Low-latency runtime:</b> ~0.3 KB/frame GC (<code>SustainedLowLatency</code>), 7,600+ methods background-JITted at boot, 0 late PSOs, &minus;40% post-load RAM, AES-256-GCM <code>assets.pak</code>, and golden-image visual regression (<code>-lighttest</code>, &lt;0.25% D3D12 vs Vulkan delta).</li>
+    <li><b>Forward+ &amp; GPU compute:</b> 32 px tile/cluster culling, Hi-Z occlusion, transient render-graph aliasing, custom GI <code>LightmapBaker</code>, LTC area lights, froxel volumetric fog, and 131k-particle compute VFX.</li>
+    <li><b>Custom UI, physics &amp; AI:</b> retained GPU UI &amp; profiler (<b>Kui</b> + named-pipe IPC <code>\\.\pipe\krut-console</code>), Voronoi structural destruction (6.5 ms/frame full building collapse), Jitter2 physics, 11-capsule ragdolls with mesh severing, off-thread DotRecast navmeshes, allocation-free <code>BehaviorTree</code> AI, and FMOD Core raycast occlusion.</li>
+  </ul>
+</section>
+
 <!-- ================= BACKEND ================= -->
 <section class="project" id="backend">
   <h2>Krut.Racing backend</h2>
@@ -89,23 +109,6 @@
   <ul>
     <li><b>0 B steady-state GC:</b> pooled <code>NetDataReader</code>/<code>Writer</code> over LiteNetLib, Native AOT-ready, BenchmarkDotNet suites, and built-in latency/jitter/packet-loss simulator.</li>
     <li><b>Prediction &amp; rollback:</b> fixed tick with NTP-style median clock sync, client-side prediction, tick rewind &amp; unacked input replay, and ring-buffer snapshot interpolation.</li>
-  </ul>
-</section>
-
-<!-- ================= ENGINE ================= -->
-<section class="project" id="engine">
-  <h2>Krut.Engine v3.2</h2>
-  <p class="meta">solo ~210k LOC 3D engine in C# &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &amp; SIMD &middot; 3,050+ xUnit tests</p>
-
-  <figure>
-    <img src="assets/media/krut-showcase.jpg" width="1600" height="900" loading="lazy" alt="Courtyard rendered in Krut.Engine">
-    <figcaption>Krut.Engine: Forward+ PBR, POM, reflection probes, SSAO, SSR and HDRI sky (144 fps @ 1440p on RTX 3060).</figcaption>
-  </figure>
-
-  <ul>
-    <li><b>Low-latency runtime:</b> ~0.3 KB/frame GC (<code>SustainedLowLatency</code>), 7,600+ methods background-JITted at boot, 0 late PSOs, &minus;40% post-load RAM, AES-256-GCM <code>assets.pak</code>, and golden-image visual regression (<code>-lighttest</code>, &lt;0.25% D3D12 vs Vulkan delta).</li>
-    <li><b>Forward+ &amp; GPU compute:</b> 32 px tile/cluster culling, Hi-Z occlusion, transient render-graph aliasing, custom GI <code>LightmapBaker</code>, LTC area lights, froxel volumetric fog, and 131k-particle compute VFX.</li>
-    <li><b>Custom UI, physics &amp; AI:</b> retained GPU UI &amp; profiler (<b>Kui</b> + named-pipe IPC <code>\\.\pipe\krut-console</code>), Voronoi structural destruction (6.5 ms/frame full building collapse), Jitter2 physics, 11-capsule ragdolls with mesh severing, off-thread DotRecast navmeshes, allocation-free <code>BehaviorTree</code> AI, and FMOD Core raycast occlusion.</li>
   </ul>
 </section>
 
