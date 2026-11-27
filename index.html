@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>William Eklund, systems and game developer (C#/.NET)</title>
-<meta name="description" content="William Eklund, systems and game developer in C#/.NET: backend, cloud, networking and performance. Portfolio: Krut (3D game engine), Krut.Netcode (open-source netcode library), and the games and backend built on it.">
+<meta name="description" content="William Eklund, systems and game developer in C#/.NET: backend, cloud, networking and performance. Portfolio: Krut (3D game engine), Krut.Netcode (open-source netcode library), Wheyjakt.se (live .NET 10 web platform), and the games and backend built on Krut.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cedsson.github.io/">
 <meta property="og:title" content="William Eklund, systems and game developer (C#/.NET)">
-<meta property="og:description" content="Backend, cloud, networking and performance in C#/.NET. Portfolio: Krut, Krut.Netcode, and the games and backend built on it.">
+<meta property="og:description" content="Backend, cloud, networking and performance in C#/.NET. Portfolio: Krut, Krut.Netcode, Wheyjakt.se, and the games and backend built on Krut.">
 <meta property="og:image" content="https://cedsson.github.io/assets/media/Racing-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><polygon points=%2216,3 29,27 3,27%22 fill=%22%23c8452c%22/></svg>">
@@ -29,6 +29,7 @@
     <a href="#netcode">netcode</a> /
     <a href="#games">games</a> /
     <a href="#backend">backend</a> /
+    <a href="#wheyjakt">wheyjakt</a> /
     <a href="#contact">contact</a>
   </nav>
 </header>
@@ -42,15 +43,15 @@
     </p>
   </div>
   <p>
-    My largest project is <strong>Krut</strong>, a 3D game engine I build solo. Two games run on it
-    so far: a single-player FPS and an online racing game with a dedicated server and backend.
+    My largest project is <strong>Krut</strong>, a 3D game engine I build solo (powering a single-player FPS and an online racing game with a dedicated server and backend). In production on the web, I also build and run <strong><a href="#wheyjakt">Wheyjakt.se</a></strong>, a Swedish price-comparison platform on .NET 10, ASP.NET Core, EF Core and PostgreSQL.
   </p>
   <p class="facts">
-    C# 14 / .NET 10 &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &middot; ASP.NET Core &amp; PostgreSQL &middot; ~210k LOC engine (~350k+ total) &middot; 4,100+ xUnit tests
+    C# 14 / .NET 10 &middot; ASP.NET Core, Blazor &amp; EF Core &middot; PostgreSQL &amp; Docker &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &middot; ~210k LOC engine (~360k+ total) &middot; 4,100+ xUnit tests
   </p>
   <p class="links">
     <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a> &middot;
     <a href="https://github.com/Cedsson/Krut.Netcode" target="_blank" rel="noopener">Krut.Netcode</a> &middot;
+    <a href="https://wheyjakt.se" target="_blank" rel="noopener">Wheyjakt.se</a> &middot;
     <a href="https://www.linkedin.com/in/williamekl/" target="_blank" rel="noopener">LinkedIn</a> &middot;
     <a href="mailto:williameklund2@gmail.com">williameklund2@gmail.com</a>
   </p>
@@ -62,11 +63,11 @@
   <p class="meta">highlights &amp; numbers</p>
 
   <ul>
-    <li><b>Scale &amp; architecture:</b> ~210k LOC in <code>Krut.Engine</code> (~350k+ across engine, games and backend) built 100% solo in decoupled, zero-reflection subsystems.</li>
+    <li><b>Scale &amp; architecture:</b> ~210k LOC in <code>Krut.Engine</code> (~360k+ across engine, games and web/backend) built 100% solo in decoupled, zero-reflection subsystems.</li>
     <li><b>4,100+ automated tests:</b> ~3,050 engine + ~1,050 game xUnit tests (~68k LOC), deterministic headless simulation, and a golden-capture visual regression runner (<code>-lighttest</code>) enforcing &lt;0.25% pixel delta between Direct3D 12 and Vulkan.</li>
     <li><b>Hardcore performance:</b> ~0.3 KB/frame steady-state allocations (<code>SustainedLowLatency</code> GC), 0 late PSO compilations, 7,600+ methods background-JITted at boot, &minus;40% RAM after load, &minus;36% welded/indexed world buffers, and full building demolition in 6.5 ms/frame.</li>
     <li><b>Custom GPU &amp; UI stack:</b> hand-built tile + clustered Forward+ renderer, 131k GPU compute particle system, and my own GPU retained UI &amp; dev-tools framework (<b>Kui</b> — zero ImGui in game).</li>
-    <li><b>Networking &amp; backend:</b> 0 B steady-state GC authoritative netcode (<a href="#netcode">Krut.Netcode</a>), ASP.NET Core + PostgreSQL backend, append-only ledger with idempotent payouts, HMAC-SHA256 match verification, and Steam auth.</li>
+    <li><b>Networking, web &amp; cloud:</b> 0 B steady-state GC authoritative netcode (<a href="#netcode">Krut.Netcode</a>), ASP.NET Core 10 + Blazor Server + EF Core 10 + PostgreSQL 17 in production (<a href="#wheyjakt">Wheyjakt.se</a> &amp; <a href="#backend">Krut.Racing backend</a>), multi-stage crawlers, append-only financial ledger, HMAC-SHA256 match verification, and Docker + GitHub Actions CI/CD on Google Cloud.</li>
   </ul>
 </section>
 
@@ -177,6 +178,28 @@
   </ul>
 </section>
 
+<!-- ================= WHEYJAKT ================= -->
+<section class="project" id="wheyjakt">
+  <h2>Wheyjakt.se</h2>
+  <p class="meta">live price-comparison platform &middot; C# 14 / .NET 10, ASP.NET Core, Blazor, EF Core 10 &amp; PostgreSQL 17 &middot; <a href="https://wheyjakt.se" target="_blank" rel="noopener">wheyjakt.se</a></p>
+
+  <p>
+    Independent Swedish price-comparison platform for protein supplements in production, tracking price per kg, cost per 100 g of pure protein, and 28-day price history across 21 Swedish retailers, D2C brands and online pharmacies. Built as a layered .NET 10 solution (<code>Wheyjakt.Domain</code>, <code>Wheyjakt.Infrastructure</code>, <code>Wheyjakt.Crawler</code>, <code>Wheyjakt.Web</code>, <code>Wheyjakt.Tests</code>).
+  </p>
+
+  <ul>
+    <li><b>ASP.NET Core 10 &amp; Blazor Interactive Server:</b> SSR + interactive SignalR components alongside Minimal API endpoints for outbound affiliate deep-link routing &amp; click tracking (<code>/go/{offerId:int}</code> with <code>X-Robots-Tag: noindex, nofollow</code>), dynamic <code>/sitemap.xml</code> and <code>/robots.txt</code> generation, structured <code>schema.org/Product</code> (<code>AggregateOffer</code>) JSON-LD for Google Rich Results, and a cookie-authenticated admin &amp; crawler dashboard (<code>/admin</code>).</li>
+    <li><b>EF Core 10 &amp; dual-provider persistence:</b> <code>IDbContextFactory&lt;WheyjaktDbContext&gt;</code> for safe concurrent DbContext lifetimes across Blazor circuits and background crawler jobs. Runs on <b>PostgreSQL 17</b> (<code>Npgsql</code> with transient retry policy, <code>numeric(12,2)</code> precision, UTC <code>timestamptz</code> value converters, and <code>IDataProtectionKeyContext</code> storing ASP.NET Core DataProtection key rings in Postgres) with automatic zero-config <b>SQLite</b> fallback (including custom <code>decimal &rarr; double</code> value converters for native SQL sorting) for local dev and isolated test runs.</li>
+    <li><b>3-stage ingestion &amp; crawler pipeline:</b> orchestrated by a thread-safe <code>CrawlerCoordinator</code> (<code>ConcurrentDictionary</code> + lock-free <code>Interlocked.CompareExchange</code> batch guards), a scheduled <code>BackgroundService</code> worker, and a webhook trigger (<code>POST /api/cron/crawl</code>):
+      (1) partner product feeds (Adtraction Partner API v2, XML/Google Shopping RSS, JSON, CSV) with authoritative out-of-stock reconciliation;
+      (2) polite <code>robots.txt</code>-aware HTTP scraping via <code>IHttpClientFactory</code> (Shopify <code>products.json</code>, <code>schema.org</code> JSON-LD, OpenGraph, <code>Retry-After</code> backoff);
+      (3) headless Chromium fallback via <b>Microsoft Playwright</b> for client-rendered SPAs.</li>
+    <li><b>Domain normalization &amp; entity resolution:</b> source-generated regexes (<code>[GeneratedRegex]</code>) and span-based parsers for multipack &amp; unit weights (<code>2x1kg</code>, <code>900 g</code>, <code>lbs</code>), Swedish/English flavor taxonomy and protein classification (whey concentrate/isolate, clear whey, casein, hydrolysate, vegan). Two-tier offer matching in <code>OfferIngestionService</code> resolves variants by primary <code>(GTIN/EAN, WeightGrams)</code> with fallback to composite <code>(BrandSlug, ProductSlug, WeightGrams, NormalizedFlavorKey)</code>, deduplicating offers and recording time-series <code>PriceHistoryEntry</code> snapshots + 14-day staleness expiry.</li>
+    <li><b>Security &amp; cryptography:</b> per-store partner API tokens encrypted at rest via <code>IDataProtectionProvider</code> (<code>ISecretProtector</code> with <code>enc:v1:</code> versioning); constant-time admin key &amp; cron Bearer/header verification using <code>SHA256.HashData</code> + <code>CryptographicOperations.FixedTimeEquals</code>; and <b>SSRF protection</b> (<code>FeedUrlValidator</code>) enforcing HTTPS, disabling auto-redirects on feed fetches, and resolving DNS via <code>Dns.GetHostAddressesAsync</code> to block loopback, RFC 1918 private ranges, CGNAT (<code>100.64.0.0/10</code>), link-local/cloud metadata (<code>169.254.0.0/16</code>) and IPv6 unique-local (<code>fc00::/7</code>) targets.</li>
+    <li><b>Cloud, Docker &amp; CI/CD:</b> hosted on Google Cloud Compute Engine in Stockholm (<code>europe-north2</code>) behind Cloudflare DNS and a 3-container Docker Compose stack (<code>caddy:2-alpine</code> with auto-TLS, HTTP/3 &amp; Zstd/Gzip &rarr; non-root .NET 10 + Playwright container with <code>1gb</code> <code>/dev/shm</code> &rarr; isolated <code>postgres:17-alpine</code>). Two-branch GitHub Actions pipeline (<code>main</code> CI &rarr; <code>publish</code> CD) runs the 52 xUnit tests in Release before packaging a clean <code>git archive</code> tarball, deploying over SSH, and gating rollout on Docker <code>/healthz</code> checks.</li>
+  </ul>
+</section>
+
 <section class="project" id="contact">
   <h2>Contact</h2>
   <p>
@@ -191,6 +214,7 @@
   <p>
     Krut is made by William Eklund. Elsewhere: <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a>,
     <a href="https://github.com/Cedsson/Krut.Netcode" target="_blank" rel="noopener">Krut.Netcode</a>,
+    <a href="https://wheyjakt.se" target="_blank" rel="noopener">Wheyjakt.se</a>,
     <a href="https://www.linkedin.com/in/williamekl/" target="_blank" rel="noopener">LinkedIn</a>,
     <a href="https://cedsson.itch.io" target="_blank" rel="noopener">itch.io</a>.
   </p>
