@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>William Eklund, systems and game developer (C#/.NET)</title>
-<meta name="description" content="William Eklund, systems and game developer in C#/.NET: backend, cloud, networking and performance. Portfolio: Krut (3D game engine), Krut.Netcode (open-source netcode library), Wheyjakt.se (live .NET 10 web platform), and the games and backend built on Krut.">
+<meta name="description" content="William Eklund, systems and game developer in C#/.NET: backend, cloud, networking, performance and engines. Portfolio: Wheyjakt.se (.NET 10 web platform), Krut.Netcode, Krut.Engine (~210k LOC) and games.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cedsson.github.io/">
 <meta property="og:title" content="William Eklund, systems and game developer (C#/.NET)">
-<meta property="og:description" content="Backend, cloud, networking and performance in C#/.NET. Portfolio: Krut, Krut.Netcode, Wheyjakt.se, and the games and backend built on Krut.">
+<meta property="og:description" content="Backend, cloud, networking, performance and engines in C#/.NET. Portfolio: Wheyjakt.se, Krut.Netcode, Krut.Engine and games.">
 <meta property="og:image" content="https://cedsson.github.io/assets/media/Racing-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><polygon points=%2216,3 29,27 3,27%22 fill=%22%23c8452c%22/></svg>">
@@ -25,11 +25,11 @@
   <a href="./" class="name"><span class="mark">&#9650;</span> William Eklund</a>
   <nav>
     <a href="#skills">skills</a> /
-    <a href="#engine">engine</a> /
-    <a href="#netcode">netcode</a> /
-    <a href="#games">games</a> /
-    <a href="#backend">backend</a> /
     <a href="#wheyjakt">wheyjakt</a> /
+    <a href="#backend">backend</a> /
+    <a href="#netcode">netcode</a> /
+    <a href="#engine">engine</a> /
+    <a href="#games">games</a> /
     <a href="#contact">contact</a>
   </nav>
 </header>
@@ -38,20 +38,17 @@
   <div class="who">
     <img src="assets/media/william.jpg" width="120" height="120" alt="William Eklund">
     <p>
-      I'm <strong>William Eklund</strong>, a systems and game developer in Sweden working in C# and .NET:
-      backend, cloud, networking, performance and game engines.
+      <strong>William Eklund</strong> — C# / .NET systems, backend and engine developer in Sweden.
+      I build and ship production web platforms (<a href="#wheyjakt">Wheyjakt.se</a>), distributed game backends, zero-allocation netcode (<a href="#netcode">Krut.Netcode</a>), and a solo ~210k LOC 3D engine (<a href="#engine">Krut</a>).
     </p>
   </div>
-  <p>
-    My largest project is <strong>Krut</strong>, a 3D game engine I build solo (powering a single-player FPS and an online racing game with a dedicated server and backend). In production on the web, I also build and run <strong><a href="#wheyjakt">Wheyjakt.se</a></strong>, a Swedish price-comparison platform on .NET 10, ASP.NET Core, EF Core and PostgreSQL.
-  </p>
   <p class="facts">
-    C# 14 / .NET 10 &middot; ASP.NET Core, Blazor &amp; EF Core &middot; PostgreSQL &amp; Docker &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &middot; ~210k LOC engine (~360k+ total) &middot; 4,100+ xUnit tests
+    C# 14 / .NET 10 &middot; ASP.NET Core, Blazor &amp; EF Core 10 &middot; PostgreSQL 17 &amp; Docker &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT &amp; SIMD &middot; ~360k+ LOC solo &middot; 4,100+ xUnit tests
   </p>
   <p class="links">
+    <a href="https://wheyjakt.se" target="_blank" rel="noopener">Wheyjakt.se</a> &middot;
     <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a> &middot;
     <a href="https://github.com/Cedsson/Krut.Netcode" target="_blank" rel="noopener">Krut.Netcode</a> &middot;
-    <a href="https://wheyjakt.se" target="_blank" rel="noopener">Wheyjakt.se</a> &middot;
     <a href="https://www.linkedin.com/in/williamekl/" target="_blank" rel="noopener">LinkedIn</a> &middot;
     <a href="mailto:williameklund2@gmail.com">williameklund2@gmail.com</a>
   </p>
@@ -59,162 +56,121 @@
 
 <!-- ================= SKILLS ================= -->
 <section class="project" id="skills">
-  <h2>What the work shows</h2>
-  <p class="meta">highlights &amp; numbers</p>
+  <h2>Engineering at a glance</h2>
+  <p class="meta">numbers &amp; architecture</p>
 
   <ul>
-    <li><b>Scale &amp; architecture:</b> ~210k LOC in <code>Krut.Engine</code> (~360k+ across engine, games and web/backend) built 100% solo in decoupled, zero-reflection subsystems.</li>
-    <li><b>4,100+ automated tests:</b> ~3,050 engine + ~1,050 game xUnit tests (~68k LOC), deterministic headless simulation, and a golden-capture visual regression runner (<code>-lighttest</code>) enforcing &lt;0.25% pixel delta between Direct3D 12 and Vulkan.</li>
-    <li><b>Hardcore performance:</b> ~0.3 KB/frame steady-state allocations (<code>SustainedLowLatency</code> GC), 0 late PSO compilations, 7,600+ methods background-JITted at boot, &minus;40% RAM after load, &minus;36% welded/indexed world buffers, and full building demolition in 6.5 ms/frame.</li>
-    <li><b>Custom GPU &amp; UI stack:</b> hand-built tile + clustered Forward+ renderer, 131k GPU compute particle system, and my own GPU retained UI &amp; dev-tools framework (<b>Kui</b> — zero ImGui in game).</li>
-    <li><b>Networking, web &amp; cloud:</b> 0 B steady-state GC authoritative netcode (<a href="#netcode">Krut.Netcode</a>), ASP.NET Core 10 + Blazor Server + EF Core 10 + PostgreSQL 17 in production (<a href="#wheyjakt">Wheyjakt.se</a> &amp; <a href="#backend">Krut.Racing backend</a>), multi-stage crawlers, append-only financial ledger, HMAC-SHA256 match verification, and Docker + GitHub Actions CI/CD on Google Cloud.</li>
-  </ul>
-</section>
-
-<!-- ================= ENGINE ================= -->
-<section class="project" id="engine">
-  <h2>The engine</h2>
-  <p class="meta">Krut.Engine v3.2 &middot; closed source</p>
-
-  <figure>
-    <img src="assets/media/krut-showcase.jpg" width="1600" height="900" loading="lazy" alt="A sunlit stone courtyard rendered in Krut: a pergola casting striped shadows on cobblestones, three metal spheres on plinths, glowing light strips and a cloudy sky">
-    <figcaption>Courtyard showcase in Krut: PBR materials, parallax occlusion mapping, reflection probes, SSAO, SSR and HDRI sky.</figcaption>
-  </figure>
-
-  <p>
-    Modular 3D engine built solo from scratch in C# (SDL3 / SDL_GPU, Native AOT with <code>x86-64-v2/v3</code> SIMD). Games include it as a git submodule and inherit a shared <code>Core</code> loop. Combines the Quake/Source BSP workflow with Forward+ PBR rendering, GPU compute VFX, and structural destruction.
-  </p>
-
-  <ul>
-    <li><b>Custom UI &amp; dev tools (Kui):</b> my own GPU retained UI (<code>.kui</code>/<code>.kss</code>, data bindings, hot-reload, gamepad focus nav, i18n with dynamic glyph atlas &amp; Arabic shaping, in-world <code>UiSurface</code> screens, scheduled <code>SecondaryView</code> render-to-texture cameras) and <code>KuiDevTools</code> (in-engine console, per-section frame &amp; allocation profiler, live gizmo inspector, and named-pipe IPC automation <code>\\.\pipe\krut-console</code>).</li>
-    <li><b>Backends &amp; image clarity:</b> Direct3D 12 &amp; Vulkan (live switch or <code>-driver</code>), offline HLSL &rarr; DXIL/SPIR-V with hot-reload &amp; 100% PSO pre-warming (0 late pipelines). MSAA 4x default + sharp post-AA (SMAA, CMAA2) — strictly no TAA or upscaler smear. Target: 144 fps (6.9 ms) @ 1440p on an RTX 3060.</li>
-    <li><b>Forward+ &amp; unified PBR:</b> 32 px compute tile culling (depth slabs + 3D cluster fallback), Hi-Z GPU light occlusion culling, portal &amp; frustum culling, render graph with transient texture aliasing, welded 16-bit indexed world geometry (&minus;36% buffer size), and single-pass viewmodel depth layering. Cook-Torrance GGX PBR (multiple-scattering energy compensation, specular AA, POM, ORM, emissive) across world, props and skinned models.</li>
-    <li><b>Lighting &amp; shadows:</b> custom GI lightmapper (<code>LightmapBaker</code>: directional lightmaps, one-bounce GI, decorrelated sky rays, switchable light styles, <code>AmbientLobe</code> baked specular), cascaded sun shadows &amp; 4-tap PCF cube shadow atlas with reach hysteresis, <b>LTC area lights</b> (tubes, rects, disks), <b>screen-space contact shadows</b>, translucent shadow maps, procedural spot cookies, per-cluster parallax reflection probes, and cached height-blended <code>AmbientColumn</code> model probes (800 &rarr; 13 rays/frame in static scenes).</li>
-    <li><b>Volumetrics, 131k GPU VFX &amp; liquid decals:</b> froxel volumetric fog &amp; density volumes scattering sun, tube, cookie and combat lights; 131,072-capacity compute <code>GpuParticleSystem</code> (vector fields, curl turbulence, depth collision, GPU depth sort, lit soft smoke/fire injected into froxel fog), <code>RibbonRenderer</code> trails; 3D box-clipped projective decal volumes, two-pass <b>volumetric liquid blood decals</b> (wet Fresnel, meniscus, growing/merging pools, wall drips, edge-first drying), and per-part viewmodel gore stains.</li>
-    <li><b>Post-processing &amp; cost tiers:</b> linear HDR &amp; tonemapping, auto-exposure with zone EV bias, 3D <code>.cube</code> LUT zones, bokeh DoF, wet-lens screen blood, explosion shockwave refraction &amp; heat-haze distortion, chromatic aberration, bloom, and live quality tiers (<code>r_tier</code>: Low–Ultra).</li>
-    <li><b>Destruction, physics &amp; ragdolls:</b> Voronoi-fractured walls (<code>func_destructible</code>) with interior lightmap aliasing, blast chipping, static support checks &amp; <code>CollapseCells</code> cascades; <code>FuncGlass</code> &amp; <code>BreakableBody</code> compounds. Swept capsule <code>CharacterMotor</code> over a triangle BVH; Jitter2 rigid bodies (6 substeps, speculative contacts), 11-capsule articulated ragdolls with pose-matched joints, self-collision filtering, stillness sleep &amp; <b>procedural mesh limb severing/caps</b> (<code>SkinnedModelInstance.Cuts</code>); and <code>JointManager</code> constraints (hinges, ball-sockets, sliders, springs).</li>
-    <li><b>World, water &amp; terrain:</b> TrenchBroom <code>.map</code>/<code>.bsp</code> import, movers (doors, lifts, trains) with probe lighting &amp; momentum inheritance, prefabs, 3D splines (<code>SplinePath</code>, <code>CinematicCameraTrack</code>), <code>func_water</code> volumes (Gerstner waves with CPU buoyancy twin, Beer-Lambert absorption, refraction, SSR, procedural caustics, swimming), quadtree CDLOD heightmap terrain with PBR splatting &amp; GPU wind foliage, Rayleigh/Mie <code>CelestialSky</code>, and dynamic weather with surface wetness.</li>
-    <li><b>AI &amp; audio:</b> DotRecast navmeshes with off-thread dynamic obstacle carving, <code>SampleCover</code> tactical cover, <code>Perception</code> (view cone &times; LOS &times; player irradiance query + <code>NoiseBus</code> hearing), and allocation-free <code>BehaviorTree</code> agents with typed blackboards. FMOD Core 2.03 mixer hierarchy (zero <code>.bank</code> dependency), raycast acoustic occlusion (per-voice low-pass/gain), <code>env_reverb_zone</code> room reverb, DSP chains, and beat/bar-synced <code>InteractiveMusic</code> stem cross-fades.</li>
-    <li><b>Startup, cooking &amp; diagnostics:</b> background JIT warmup (7,600+ methods off main path), first-shot &amp; first-fracture load pre-warming (first fracture hit &lt;1.4 ms), <code>krut-cook</code> offline cooker (BC1–BC7 KTX2, cooked meshes/anims, collision/nav caches), AES-256-GCM encrypted <code>assets.pak</code>, mip streaming, LOD/HLOD, world-cell software occlusion, crash minidumps, and headless <code>-hidden</code> A/B benchmark &amp; <code>-lighttest</code> runner.</li>
-    <li><b>Networking:</b> custom fixed-tick client/server layer (quantized messages, prediction, reconciliation, snapshot interpolation, jitter buffer, clock sync) over LiteNetLib UDP — extracted into <a href="#netcode">Krut.Netcode</a>.</li>
-  </ul>
-
-  <p class="small">
-    Libraries: SDL3 / ppy.SDL3-CS, Jitter2, DotRecast, LiteNetLib, FMOD Core 2.03, NVorbis, AssimpNetter, Sledge.Formats, StbImageSharp, ImGui.NET (optional), xUnit.
-  </p>
-</section>
-
-<!-- ================= NETCODE ================= -->
-<section class="project" id="netcode">
-  <h2>Krut.Netcode</h2>
-  <p class="meta">open source library &middot; <a href="https://github.com/Cedsson/Krut.Netcode" target="_blank" rel="noopener">GitHub</a> &middot; MIT</p>
-
-  <p>
-    Engine-agnostic authoritative-server netcode library for .NET on LiteNetLib, extracted from Krut.Racing. Decoupled from any specific engine or physics model.
-  </p>
-
-  <ul>
-    <li><b>Authoritative server &amp; sessions:</b> protocol versioning handshake, app-id validation, rejection reasons, peer tracking and auto-reconnect.</li>
-    <li><b>Fixed tick &amp; clock sync:</b> frame-rate independent fixed tick with catch-up capping; NTP-style median clock sync over lowest-RTT samples.</li>
-    <li><b>Client prediction &amp; reconciliation:</b> instant local inputs, tick rewind on authoritative snapshots, unacknowledged input replay, and smooth correction blending.</li>
-    <li><b>Snapshot interpolation:</b> state-ring buffer interpolating remote entities in the past with bounded extrapolation under packet jitter.</li>
-    <li><b>0 B GC &amp; link simulator:</b> pooled <code>NetDataReader</code>/<code>NetDataWriter</code> serialization (0 B steady-state allocations), Native AOT-ready, BenchmarkDotNet suites, and built-in latency, jitter, burst-loss, reordering and outage simulation.</li>
-  </ul>
-</section>
-
-<h2 class="divider" id="games">Games on Krut</h2>
-
-<!-- ================= COMMUTE ================= -->
-<section class="project" id="commute">
-  <h2>Commute <span class="aside">(Krut.FPS)</span></h2>
-  <p class="meta">single-player FPS &middot; Krut.Engine 3.2 showcase &amp; v1.8 vertical slice &middot; <a href="https://cedsson.itch.io/commute" target="_blank" rel="noopener">play the v1.8 demo on itch.io</a></p>
-
-  <figure>
-    <video src="assets/media/commute-gameplay.webm" poster="assets/media/commute-poster.jpg" loop muted playsinline preload="none" aria-label="Commute gameplay: combat inside a subway station"></video>
-    <figcaption>Fighting through the Subway Station vertical slice (Krut.Engine 1.8 demo).</figcaption>
-  </figure>
-
-  <p>
-    Started as a 10-minute playable vertical slice for Krut.Engine 1.8 (<i>Subway Station</i>: ticket hall, platform, tunnels and depot with baked GI, button puzzles, live wires and explosive barrels) and expanded on <b>Krut.Engine 3.2</b> into a photoreal full-PBR shooter with structural building collapse and <b>100% code-generated procedural combat VFX</b> (zero external FX texture packs).
-  </p>
-
-  <ul>
-    <li><b>Voronoi fracture, bending rebar &amp; building collapse:</b> walls (<code>func_destructible</code>) shatter into jagged concrete pieces with rough 0.25-unit/texel lightmapped interiors, baked light on loose chunks, debris chips sliding off standing ledges, and procedural steel rebar that exposes, bends or snaps across shot holes. A flood-filled support graph (0.005 ms) over walls, pillars, ceilings and glass collapses unsupported roofs and upper floors in staggered cascades with creaks, dust and shake — full demolition of the generated <i>Villa</i> map runs at 6.5 ms/frame.</li>
-    <li><b>100% procedural GPU smoke &amp; shrapnel explosions:</b> domain-warped fBm/Worley "cauliflower" smoke and black-body fire sheets are generated in code at boot. Gunfights fill rooms with lingering GPU smoke that scatters light shafts in froxel fog and is pushed around live by <b>four vector fields</b> (player wake, blast pressure waves, and the two latest passing bullets). Explosions trace physical metal shrapnel fragments through the level (sparking, pockmarking walls, hitting enemies) alongside a black-body fireball, floor dust ring, exposure punch, and screen-space shockwave refraction &amp; heat haze.</li>
-    <li><b>Tactical weapons, 3-wall penetration &amp; breach kicks:</b> tactical PBR viewmodel rigs (knife, WK-11 Viper pistol, AK-105 rifle, Herrington 11-87 shell-by-shell pump shotgun, Mk14 EBR DMR, grenades — plus baton, SMG &amp; grenade launcher in v1.8) with layered animations, second-order spring sway/recoil, per-shot and reload-beat camera punches (mag out/in, bolt, shell, pump), continuous barrel-smoke heat ribbons, and per-class hip/ADS accuracy. Bullets penetrate up to 3 walls by material thickness (<code>PenetrateRaycast</code>), and a physical breach kick (<code>F</code>) shoves enemies, smashes multi-plank crates (<code>BreakableBody</code>), and blasts locked hinge doors off their hinges.</li>
-    <li><b>Forensic blood, liquid pools &amp; dismemberment:</b> directional aerosol blood mist and drop cones, seeded 5-decal exit-wound wall spatter streaks with drips, two-pass <b>volumetric liquid blood pools</b> (wet Fresnel, meniscus, growing/merging under settled 11-capsule ragdolls, edge-first drying to rust brown), procedural mesh limb severing, wet-lens screen blood on point-blank kills, and per-part blood stains across the first-person weapon, blade and fabric gloves.</li>
-    <li><b>Luminance-stealth squad AI &amp; live 3D CCTV:</b> melee, ranged and beeping suicide-bomber enemies run on reactive behavior trees with shared squad blackboards (front-holder claims, flanking, sighting call-outs, clear-LOS grenade throws). Sight queries actual scene irradiance on the player (<code>ILuminanceSampler</code>: hide in dark tunnels until your own muzzle flash lights you for 1.2 s), gunfire propagates over a wall-attenuated <code>NoiseBus</code>, shut doors and crates dynamically carve the navmesh off-thread (enemies open or kick down locked doors in their path), shootable pendulum lamps swing and spark out, and panning 3D CCTV cameras stream 15 Hz <code>SecondaryView</code> feeds onto shootable in-world <code>UiSurface</code> monitors with scanlines and REC overlays.</li>
-  </ul>
-</section>
-
-<!-- ================= RACING ================= -->
-<section class="project" id="racing">
-  <h2>Krut.Racing <span class="aside">(working title)</span></h2>
-  <p class="meta">online multiplayer racing &middot; in development</p>
-
-  <figure>
-    <video src="assets/media/Racing-Gameplay.webm" poster="assets/media/Racing-poster.jpg" loop muted playsinline preload="none" aria-label="Krut.Racing gameplay: a lowpoly car racing around a track"></video>
-    <figcaption>Gameplay from the current build.</figcaption>
-  </figure>
-
-  <p>
-    Online spec racer where every car has identical server-enforced performance (cosmetics and sound only on clients). Runs my own fixed-step kinematic simcade vehicle physics — friction ellipse, weight transfer, anti-roll, suspension, downforce, drafting, and FWD/RWD/AWD drivetrains — headless on a dedicated server per race, keeping racing smooth at 150–200 ms ping via <a href="#netcode">Krut.Netcode</a>.
-  </p>
-</section>
-
-<!-- ================= BACKEND ================= -->
-<section class="project" id="backend">
-  <h2>Krut.Racing backend</h2>
-  <p class="meta">accounts, results, economy and server orchestration &middot; built, being connected</p>
-
-  <p>
-    The race server is authoritative for the match; the backend is authoritative for everything persistent. Clients never report results — the dedicated server builds the match result, signs it with HMAC-SHA256, and submits it to the backend for verification and payout.
-  </p>
-
-  <ul>
-    <li><b>API &amp; identity:</b> Dockerised ASP.NET Core API; players sign in via Steam session tickets verified against the Steam Web API, and race servers validate match join tickets.</li>
-    <li><b>Database &amp; economy:</b> PostgreSQL via EF Core migrations (accounts, garage, results, stats) and an append-only ledger with idempotent, exactly-once race payouts.</li>
-    <li><b>Orchestration &amp; hosting:</b> one headless server process spawned per match with health-check cleanup; self-hosted today and moving to Azure with IaC, GitHub Actions, Key Vault, and end-to-end distributed tracing.</li>
+    <li><b>Production .NET 10 &amp; cloud:</b> ASP.NET Core 10, Blazor Server, Minimal APIs, EF Core 10, PostgreSQL 17, <code>IDataProtectionProvider</code> encryption at rest, append-only financial ledgers, HMAC-SHA256 verification, Docker Compose, Caddy (HTTP/3, auto-TLS), and GitHub Actions CI/CD on Google Cloud.</li>
+    <li><b>Scale &amp; testing:</b> ~360k+ LOC built 100% solo (~210k in <code>Krut.Engine</code>) in decoupled, zero-reflection subsystems; <b>4,150+ xUnit tests</b> (~68k LOC), deterministic headless simulation, and golden-image visual regression (<code>-lighttest</code>, &lt;0.25% D3D12 vs Vulkan pixel delta).</li>
+    <li><b>Low-latency &amp; zero-GC:</b> 0 B steady-state GC netcode (<a href="#netcode">Krut.Netcode</a>), ~0.3 KB/frame engine loop (<code>SustainedLowLatency</code> GC), Native AOT (<code>x86-64-v2/v3</code> SIMD), 7,600+ methods background-JITted at boot, 0 late PSO compilations, &minus;40% post-load RAM, and 6.5 ms/frame full-building structural demolition.</li>
   </ul>
 </section>
 
 <!-- ================= WHEYJAKT ================= -->
 <section class="project" id="wheyjakt">
   <h2>Wheyjakt.se</h2>
-  <p class="meta">live price-comparison platform &middot; C# 14 / .NET 10, ASP.NET Core, Blazor, EF Core 10 &amp; PostgreSQL 17 &middot; <a href="https://wheyjakt.se" target="_blank" rel="noopener">wheyjakt.se</a></p>
+  <p class="meta">live production platform &middot; C# 14 / .NET 10, ASP.NET Core, Blazor, EF Core 10 &amp; PostgreSQL 17 &middot; <a href="https://wheyjakt.se" target="_blank" rel="noopener">wheyjakt.se</a></p>
 
   <p>
-    Independent Swedish price-comparison platform for protein supplements in production, tracking price per kg, cost per 100 g of pure protein, and 28-day price history across 21 Swedish retailers, D2C brands and online pharmacies. Built as a layered .NET 10 solution (<code>Wheyjakt.Domain</code>, <code>Wheyjakt.Infrastructure</code>, <code>Wheyjakt.Crawler</code>, <code>Wheyjakt.Web</code>, <code>Wheyjakt.Tests</code>).
+    Swedish supplement price-comparison platform tracking kr/kg, cost per 100 g pure protein, and 28-day price history across 21 retailers and pharmacies. Clean layered architecture: <code>Domain</code>, <code>Infrastructure</code>, <code>Crawler</code>, <code>Web</code>, <code>Tests</code> (52 xUnit tests).
   </p>
 
   <ul>
-    <li><b>ASP.NET Core 10 &amp; Blazor Interactive Server:</b> SSR + interactive SignalR components alongside Minimal API endpoints for outbound affiliate deep-link routing &amp; click tracking (<code>/go/{offerId:int}</code> with <code>X-Robots-Tag: noindex, nofollow</code>), dynamic <code>/sitemap.xml</code> and <code>/robots.txt</code> generation, structured <code>schema.org/Product</code> (<code>AggregateOffer</code>) JSON-LD for Google Rich Results, and a cookie-authenticated admin &amp; crawler dashboard (<code>/admin</code>).</li>
-    <li><b>EF Core 10 &amp; dual-provider persistence:</b> <code>IDbContextFactory&lt;WheyjaktDbContext&gt;</code> for safe concurrent DbContext lifetimes across Blazor circuits and background crawler jobs. Runs on <b>PostgreSQL 17</b> (<code>Npgsql</code> with transient retry policy, <code>numeric(12,2)</code> precision, UTC <code>timestamptz</code> value converters, and <code>IDataProtectionKeyContext</code> storing ASP.NET Core DataProtection key rings in Postgres) with automatic zero-config <b>SQLite</b> fallback (including custom <code>decimal &rarr; double</code> value converters for native SQL sorting) for local dev and isolated test runs.</li>
-    <li><b>3-stage ingestion &amp; crawler pipeline:</b> orchestrated by a thread-safe <code>CrawlerCoordinator</code> (<code>ConcurrentDictionary</code> + lock-free <code>Interlocked.CompareExchange</code> batch guards), a scheduled <code>BackgroundService</code> worker, and a webhook trigger (<code>POST /api/cron/crawl</code>):
-      (1) partner product feeds (Adtraction Partner API v2, XML/Google Shopping RSS, JSON, CSV) with authoritative out-of-stock reconciliation;
-      (2) polite <code>robots.txt</code>-aware HTTP scraping via <code>IHttpClientFactory</code> (Shopify <code>products.json</code>, <code>schema.org</code> JSON-LD, OpenGraph, <code>Retry-After</code> backoff);
-      (3) headless Chromium fallback via <b>Microsoft Playwright</b> for client-rendered SPAs.</li>
-    <li><b>Domain normalization &amp; entity resolution:</b> source-generated regexes (<code>[GeneratedRegex]</code>) and span-based parsers for multipack &amp; unit weights (<code>2x1kg</code>, <code>900 g</code>, <code>lbs</code>), Swedish/English flavor taxonomy and protein classification (whey concentrate/isolate, clear whey, casein, hydrolysate, vegan). Two-tier offer matching in <code>OfferIngestionService</code> resolves variants by primary <code>(GTIN/EAN, WeightGrams)</code> with fallback to composite <code>(BrandSlug, ProductSlug, WeightGrams, NormalizedFlavorKey)</code>, deduplicating offers and recording time-series <code>PriceHistoryEntry</code> snapshots + 14-day staleness expiry.</li>
-    <li><b>Security &amp; cryptography:</b> per-store partner API tokens encrypted at rest via <code>IDataProtectionProvider</code> (<code>ISecretProtector</code> with <code>enc:v1:</code> versioning); constant-time admin key &amp; cron Bearer/header verification using <code>SHA256.HashData</code> + <code>CryptographicOperations.FixedTimeEquals</code>; and <b>SSRF protection</b> (<code>FeedUrlValidator</code>) enforcing HTTPS, disabling auto-redirects on feed fetches, and resolving DNS via <code>Dns.GetHostAddressesAsync</code> to block loopback, RFC 1918 private ranges, CGNAT (<code>100.64.0.0/10</code>), link-local/cloud metadata (<code>169.254.0.0/16</code>) and IPv6 unique-local (<code>fc00::/7</code>) targets.</li>
-    <li><b>Cloud, Docker &amp; CI/CD:</b> hosted on Google Cloud Compute Engine in Stockholm (<code>europe-north2</code>) behind Cloudflare DNS and a 3-container Docker Compose stack (<code>caddy:2-alpine</code> with auto-TLS, HTTP/3 &amp; Zstd/Gzip &rarr; non-root .NET 10 + Playwright container with <code>1gb</code> <code>/dev/shm</code> &rarr; isolated <code>postgres:17-alpine</code>). Two-branch GitHub Actions pipeline (<code>main</code> CI &rarr; <code>publish</code> CD) runs the 52 xUnit tests in Release before packaging a clean <code>git archive</code> tarball, deploying over SSH, and gating rollout on Docker <code>/healthz</code> checks.</li>
+    <li><b>Web &amp; SEO endpoints:</b> Blazor Interactive Server + Minimal APIs — affiliate deep-link routing &amp; click ledger (<code>/go/{offerId:int}</code>, <code>X-Robots-Tag: noindex</code>), dynamic <code>/sitemap.xml</code> &amp; <code>/robots.txt</code>, <code>schema.org/Product</code> (<code>AggregateOffer</code>) JSON-LD, and cookie-authenticated admin console (<code>/admin</code>).</li>
+    <li><b>EF Core 10 dual-provider DB:</b> <code>IDbContextFactory&lt;WheyjaktDbContext&gt;</code> for thread-safe Blazor circuit &amp; worker lifetimes. Production <b>PostgreSQL 17</b> (<code>Npgsql</code> retry policy, <code>numeric(12,2)</code>, UTC <code>timestamptz</code> value converters, <code>IDataProtectionKeyContext</code> key ring persistence in DB) + zero-config <b>SQLite</b> fallback (<code>decimal &rarr; double</code> value converter for native SQL sorting) in local dev/CI.</li>
+    <li><b>3-stage crawler &amp; entity resolution:</b> lock-free <code>CrawlerCoordinator</code> (<code>ConcurrentDictionary</code> + <code>Interlocked.CompareExchange</code>), <code>BackgroundService</code> scheduler &amp; <code>POST /api/cron/crawl</code>: (1) partner feeds (Adtraction API v2, XML/RSS, JSON, CSV) with authoritative out-of-stock reconciliation; (2) polite <code>robots.txt</code>-checked HTTP (Shopify <code>products.json</code>, JSON-LD, OpenGraph, <code>Retry-After</code> backoff); (3) headless <b>Playwright</b> Chromium SPA fallback. Source-generated regexes (<code>[GeneratedRegex]</code>) normalize multipack weights &amp; flavors; <code>OfferIngestionService</code> deduplicates by primary <code>(GTIN/EAN, WeightGrams)</code> or composite slug key with 14-day staleness expiry.</li>
+    <li><b>Security &amp; DevOps:</b> API tokens encrypted at rest (<code>IDataProtectionProvider</code>, <code>enc:v1:</code>); constant-time auth via <code>SHA256.HashData</code> + <code>CryptographicOperations.FixedTimeEquals</code>; DNS-resolving <b>SSRF guard</b> (<code>FeedUrlValidator</code>) blocking loopback, RFC 1918, CGNAT (<code>100.64.0.0/10</code>), cloud metadata (<code>169.254.0.0/16</code>) &amp; IPv6 unique-local (<code>fc00::/7</code>). Hosted on Google Cloud Stockholm (<code>europe-north2</code>) via 3-container Docker Compose (<code>caddy:2-alpine</code> &rarr; non-root .NET 10 + Playwright &rarr; isolated <code>postgres:17-alpine</code>) with 2-branch GitHub Actions CI/CD (<code>main</code> &rarr; <code>publish</code>) gated on xUnit and <code>/healthz</code>.</li>
+  </ul>
+</section>
+
+<!-- ================= BACKEND ================= -->
+<section class="project" id="backend">
+  <h2>Krut.Racing backend</h2>
+  <p class="meta">accounts, economy &amp; server orchestration &middot; ASP.NET Core, EF Core &amp; PostgreSQL</p>
+
+  <p>
+    Persistent backend for <a href="#racing">Krut.Racing</a>. Clients never report results — dedicated race servers sign match payloads with <b>HMAC-SHA256</b> and submit them to the backend for verification and payout.
+  </p>
+
+  <ul>
+    <li><b>Identity, ledger &amp; orchestration:</b> Dockerised ASP.NET Core API verifying Steam Web API session tickets and match join tokens; PostgreSQL via EF Core migrations with an <b>append-only financial ledger</b> (idempotent, exactly-once payouts); per-match headless server spawning with health-check cleanup, moving to Azure (IaC, GitHub Actions, Key Vault, distributed tracing).</li>
+  </ul>
+</section>
+
+<!-- ================= NETCODE ================= -->
+<section class="project" id="netcode">
+  <h2>Krut.Netcode</h2>
+  <p class="meta">open-source authoritative netcode library &middot; <a href="https://github.com/Cedsson/Krut.Netcode" target="_blank" rel="noopener">GitHub</a> &middot; MIT</p>
+
+  <ul>
+    <li><b>Engine-agnostic C# UDP netcode on LiteNetLib:</b> protocol/app-id handshake &amp; auto-reconnect; frame-rate independent fixed tick with NTP-style median clock sync (lowest-RTT filtering); client-side prediction, tick rewind &amp; unacknowledged input replay with smooth reconciliation; snapshot ring-buffer interpolation with bounded jitter extrapolation; <b>0 B steady-state GC</b> (pooled <code>NetDataReader</code>/<code>Writer</code>, Native AOT-ready, BenchmarkDotNet) and built-in latency/jitter/burst-loss link simulator.</li>
+  </ul>
+</section>
+
+<!-- ================= ENGINE ================= -->
+<section class="project" id="engine">
+  <h2>Krut.Engine v3.2</h2>
+  <p class="meta">solo ~210k LOC 3D engine in C# &middot; Direct3D 12 &amp; Vulkan &middot; Native AOT</p>
+
+  <figure>
+    <img src="assets/media/krut-showcase.jpg" width="1600" height="900" loading="lazy" alt="Courtyard rendered in Krut.Engine with PBR, POM, reflection probes, SSAO, SSR and HDRI sky">
+    <figcaption>Krut.Engine courtyard: Cook-Torrance GGX PBR, POM, reflection probes, SSAO, SSR and HDRI sky.</figcaption>
+  </figure>
+
+  <ul>
+    <li><b>Renderer &amp; backends:</b> Direct3D 12 &amp; Vulkan (live switch, offline HLSL &rarr; DXIL/SPIR-V, 100% PSO pre-warming, MSAA 4x + SMAA/CMAA2, no TAA smear, 144 fps @ 1440p on RTX 3060). 32 px compute Forward+ tile/cluster culling, Hi-Z GPU occlusion, portal/frustum culling, transient render-graph aliasing, welded 16-bit world buffers (&minus;36%), Cook-Torrance GGX PBR, linear HDR, LUT zones, DoF &amp; shockwave refraction.</li>
+    <li><b>Lighting, GI &amp; 131k GPU VFX:</b> custom <code>LightmapBaker</code> (directional lightmaps, 1-bounce GI, <code>AmbientLobe</code> specular), CSM + 4-tap PCF cube shadow atlas, <b>LTC area lights</b>, screen-space contact shadows, parallax reflection probes, cached <code>AmbientColumn</code> probes (800 &rarr; 13 rays/frame), froxel volumetric fog, 131,072-particle compute <code>GpuParticleSystem</code> (vector fields, curl noise, depth collisions, GPU sort), and two-pass volumetric liquid decals.</li>
+    <li><b>Kui (custom GPU UI &amp; dev tools):</b> retained-mode GPU UI (<code>.kui</code>/<code>.kss</code>, data binding, hot-reload, i18n + Arabic shaping, in-world <code>UiSurface</code> monitors, <code>SecondaryView</code> cameras) and <code>KuiDevTools</code> (console, frame/GC profiler, gizmos, named-pipe IPC <code>\\.\pipe\krut-console</code>).</li>
+    <li><b>Physics, destruction, AI &amp; cooking:</b> Voronoi <code>func_destructible</code> fracture + <code>CollapseCells</code> structural cascades, Jitter2 rigid bodies, swept-capsule BVH motor, 11-capsule ragdolls with procedural mesh limb severing (<code>SkinnedModelInstance.Cuts</code>), TrenchBroom BSP/movers, Gerstner water + buoyancy, CDLOD terrain, off-thread DotRecast navmesh carving, allocation-free <code>BehaviorTree</code> AI, FMOD Core 2.03 raycast acoustic occlusion, <code>krut-cook</code> asset pipeline (BC1–BC7 KTX2) &amp; AES-256-GCM <code>assets.pak</code>.</li>
+  </ul>
+</section>
+
+<h2 class="divider" id="games">Games built on Krut</h2>
+
+<!-- ================= COMMUTE ================= -->
+<section class="project" id="commute">
+  <h2>Commute <span class="aside">(Krut.FPS)</span></h2>
+  <p class="meta">single-player tactical FPS &middot; Krut.Engine 3.2 &middot; <a href="https://cedsson.itch.io/commute" target="_blank" rel="noopener">play v1.8 demo on itch.io</a></p>
+
+  <figure>
+    <video src="assets/media/commute-gameplay.webm" poster="assets/media/commute-poster.jpg" loop muted playsinline preload="none" aria-label="Commute gameplay: combat inside a subway station"></video>
+    <figcaption>Subway Station vertical slice (v1.8 demo).</figcaption>
+  </figure>
+
+  <ul>
+    <li><b>Systems showcase:</b> Voronoi concrete fracture with bending/snapping steel rebar &amp; flood-filled structural building collapse (0.005 ms graph, 6.5 ms/frame full <i>Villa</i> demolition); 100% code-generated fBm/Worley GPU smoke &amp; black-body fire advected by 4 live vector fields (player wake, blast waves, passing bullets) + physical shrapnel raycasts; 3-wall material penetration (<code>PenetrateRaycast</code>), breach kicks &amp; second-order spring weapons; two-pass volumetric liquid blood pools &amp; mesh dismemberment; squad behavior-tree AI querying actual scene irradiance on the player (<code>ILuminanceSampler</code>) + wall-attenuated <code>NoiseBus</code> and live 15 Hz 3D CCTV feeds.</li>
+  </ul>
+</section>
+
+<!-- ================= RACING ================= -->
+<section class="project" id="racing">
+  <h2>Krut.Racing <span class="aside">(working title)</span></h2>
+  <p class="meta">authoritative multiplayer spec racer &middot; in development</p>
+
+  <figure>
+    <video src="assets/media/Racing-Gameplay.webm" poster="assets/media/Racing-poster.jpg" loop muted playsinline preload="none" aria-label="Krut.Racing gameplay: a lowpoly car racing around a track"></video>
+    <figcaption>Gameplay from the current build.</figcaption>
+  </figure>
+
+  <ul>
+    <li><b>Headless dedicated server &amp; simcade physics:</b> custom fixed-step kinematic vehicle model (friction ellipse, weight transfer, anti-roll, suspension, downforce, drafting, FWD/RWD/AWD) simulated server-side with identical enforced car specs, staying smooth at 150–200 ms RTT via <a href="#netcode">Krut.Netcode</a> and reporting HMAC-signed results to the <a href="#backend">Krut.Racing backend</a>.</li>
   </ul>
 </section>
 
 <section class="project" id="contact">
   <h2>Contact</h2>
   <p>
-    You can reach me by email at
-    <a href="mailto:williameklund2@gmail.com">williameklund2@gmail.com</a>, or find me on
-    <a href="https://www.linkedin.com/in/williamekl/" target="_blank" rel="noopener">LinkedIn</a> and
-    <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a>.
+    <a href="mailto:williameklund2@gmail.com">williameklund2@gmail.com</a> &middot;
+    <a href="https://www.linkedin.com/in/williamekl/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+    <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a>
   </p>
 </section>
 
 <footer>
   <p>
-    Krut is made by William Eklund. Elsewhere: <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a>,
+    William Eklund &middot; <a href="https://wheyjakt.se" target="_blank" rel="noopener">Wheyjakt.se</a>,
+    <a href="https://github.com/Cedsson" target="_blank" rel="noopener">GitHub</a>,
     <a href="https://github.com/Cedsson/Krut.Netcode" target="_blank" rel="noopener">Krut.Netcode</a>,
-    <a href="https://wheyjakt.se" target="_blank" rel="noopener">Wheyjakt.se</a>,
     <a href="https://www.linkedin.com/in/williamekl/" target="_blank" rel="noopener">LinkedIn</a>,
     <a href="https://cedsson.itch.io" target="_blank" rel="noopener">itch.io</a>.
   </p>
